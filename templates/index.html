@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Food Suggestion</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#001f3f,#0074D9);
+    display:flex; justify-content:center; align-items:center; height:100vh; margin:0;
+}
+.card {
+    background:#ffffffdd;
+    padding:40px 30px;
+    border-radius:25px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.3);
+    width:350px;
+}
+h2 {
+    color:#001f3f;
+    text-align:center;
+    margin-bottom:25px;
+    animation: glow 1.5s infinite alternate;
+}
+@keyframes glow {0%{text-shadow:0 0 5px #0074D9;}50%{text-shadow:0 0 15px #001f3f;}100%{text-shadow:0 0 5px #0074D9;}}
+input {
+    width:80%;
+    padding:12px;
+    margin:10px 0;
+    border-radius:20px;
+    border:1px solid #ccc;
+    outline:none;
+    transition:0.3s;
+}
+input:focus {border-color:#0074D9; box-shadow:0 0 8px #0074D9;}
+button {
+    width:85%;
+    padding:12px;
+    border:none;
+    border-radius:25px;
+    background:linear-gradient(90deg,#001f3f,#0074D9);
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.4s;
+}
+button:hover {transform:scale(1.05); background:linear-gradient(90deg,#0074D9,#001f3f);}
+.nav-btns {display:flex; justify-content:center; margin-top:15px;}
+.nav-btns a {
+    text-decoration:none;
+    color:white;
+    font-weight:bold;
+    background:#001f3f;
+    padding:8px 18px;
+    margin:0 5px;
+    border-radius:20px;
+    transition:0.3s;
+}
+.nav-btns a:hover {background:#0074D9; transform:scale(1.1);}
+.flash {text-align:center; color:white; margin-bottom:10px; padding:5px; border-radius:10px;}
+.flash.success {background:#0074D9;}
+.flash.error {background:#FF4136;}
+</style>
+</head>
+<body>
+<div class="card">
+<h2><i class="fa-solid fa-apple-whole"></i> Food Suggestion</h2>
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="flash {{category}}">{{message}}</div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+<form method="POST">
+<input name="name" placeholder="Username"><br>
+<input name="password" type="password" placeholder="Password"><br><br>
+<button><i class="fa-solid fa-right-to-bracket"></i> Login</button>
+</form>
+<div class="nav-btns">
+<a href="/register"><i class="fa-solid fa-user-plus"></i> Register</a>
+<a href="/forgot"><i class="fa-solid fa-key"></i> Forgot Password</a>
+</div>
+</div>
+</body>
+</html>

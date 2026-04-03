@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard - Food Suggestion</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+<style>
+body {font-family:'Segoe UI',sans-serif; background:linear-gradient(135deg,#001f3f,#0074D9); margin:0; display:flex; justify-content:center;}
+.container {background:#ffffffdd; width:400px; min-height:90vh; margin:20px; border-radius:25px; box-shadow:0 10px 25px rgba(0,0,0,0.2); padding:20px; animation: fadeIn 1s;}
+@keyframes fadeIn {0%{opacity:0; transform:translateY(-20px);}100%{opacity:1; transform:translateY(0);}}
+h2 {text-align:center; color:#001f3f; animation:glow 1.5s infinite alternate;}
+@keyframes glow {0%{text-shadow:0 0 5px #0074D9;}50%{text-shadow:0 0 15px #001f3f;}100%{text-shadow:0 0 5px #0074D9;}}
+.bmi-card {background:linear-gradient(135deg,#0074D9,#3399FF); padding:15px; margin:10px 0; border-radius:20px; text-align:center; box-shadow:0 6px 15px rgba(0,0,0,0.2);}
+.bmi-value {font-size:1.5em; font-weight:bold;}
+.progress-container {background:#001f3f; border-radius:15px; overflow:hidden; margin-top:5px; height:15px;}
+.progress-bar {height:100%; border-radius:15px; transition:width 1s;}
+.diet-card {background:linear-gradient(135deg,#001f3f,#3399FF); color:white; padding:15px; margin:10px 0; border-radius:20px; box-shadow:0 6px 15px rgba(0,0,0,0.2); transition:transform 0.3s, box-shadow 0.3s;}
+.diet-card:hover {transform:translateY(-5px) scale(1.03); box-shadow:0 12px 25px rgba(0,0,0,0.3);}
+.food-list {background:#ffffffcc; padding:10px; border-radius:15px; margin-top:10px; text-align:left;}
+.logout-btn {display:block; width:90%; margin:20px auto 0; padding:12px; text-align:center; background:linear-gradient(90deg,#001f3f,#0074D9); color:white; font-weight:bold; border-radius:25px; text-decoration:none; transition:transform 0.3s, background 0.3s;}
+.logout-btn:hover {transform:scale(1.05); background:linear-gradient(90deg,#0074D9,#001f3f);}
+#reminder {position:fixed; bottom:20px; right:20px; background:#0074D9; color:white; padding:15px 20px; border-radius:20px; box-shadow:0 6px 15px rgba(0,0,0,0.3); opacity:0; transform:translateY(50px); transition:all 0.5s ease;}
+#reminder.show {opacity:1; transform:translateY(0);}
+.icon {animation: bounce 1.5s infinite; margin-right:8px;}
+@keyframes bounce {0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+</style>
+</head>
+<body>
+<div class="container">
+<h2>Welcome {{user[1]}}</h2>
+<div class="bmi-card">
+  <div class="bmi-value">BMI: {{bmi}} (<span style="
+    {% if category=='Underweight' %}color:#FF4136;
+    {% elif category=='Healthy weight' %}color:#2ECC40;
+    {% elif category=='Overweight' %}color:#FF851B;
+    {% else %}color:#B10DC9;{% endif %}">{{category}}</span>)</div>
+  <div class="progress-container">
+    <div class="progress-bar" id="bmiBar"></div>
+  </div>
+  <p>Group: {{group}}</p>
+</div>
+
+<div class="diet-card"><h3><i class="fa-solid fa-sun icon"></i> Morning</h3><div class="food-list">Fruits + Milk + Light Breakfast</div></div>
+<div class="diet-card"><h3><i class="fa-solid fa-cloud-sun icon"></i> Afternoon</h3><div class="food-list">Rice + Dal + Vegetables + Chapati</div></div>
+<div class="diet-card"><h3><i class="fa-solid fa-moon icon"></i> Evening</h3><div class="food-list">Salad + Soup + Fruits</div></div>
+<div class="diet-card"><h3><i class="fa-solid fa-brain icon"></i> AI Suggestions</h3><div class="food-list">{{food}}<br>{{extra}}</div></div>
+
+<a class="logout-btn" href="/logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+<div id="reminder">⏰ Time to follow your diet plan!</div>
+
+<script>
+function showReminder(){
+    const r=document.getElementById('reminder');
+    r.classList.add('show'); 
+    setTimeout(()=>r.classList.remove('show'),5000);
+}
+setTimeout(()=>{showReminder(); setInterval(showReminder,60000);},10000);
+
+// ---------- BMI Progress Bar ----------
+let bmi = {{bmi}};
+let bar = document.getElementById('bmiBar');
+let percent = 0;
+if(bmi<18.5){percent=25;}
+else if(bmi<25){percent=50;}
+else if(bmi<30){percent=75;}
+else{percent=100;}
+bar.style.background = "#2ECC40"; // green default
+if(bmi<18.5) bar.style.background="#FF4136"; // red underweight
+if(bmi>=25 && bmi<30) bar.style.background="#FF851B"; // orange overweight
+if(bmi>=30) bar.style.background="#B10DC9"; // purple obese
+bar.style.width = percent + "%";
+</script>
+</body>
+</html>
